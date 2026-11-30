@@ -1,0 +1,12 @@
+{
+  "variant": "meanmix",
+  "settings": {
+    "mix": 0.1
+  },
+  "baseline_auc": 0.8414561170212767,
+  "fold": 0,
+  "cache_index_sha256": "9a7efea65304821a794e59a1bb409f940881fd6e0ad2a6480e60b57d7fd928db",
+  "lr_storage": "original_hdd_paths",
+  "mil_forward_calls": 11418,
+  "parameters_added": 0
+}
