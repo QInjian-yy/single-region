@@ -1,0 +1,21 @@
+{
+  "variant": "meanmix05_sharpen",
+  "settings": {
+    "mix": 0.05,
+    "temperature": 0.925
+  },
+  "baseline_auc": 0.8414561170212767,
+  "fold": 3,
+  "cache_index_sha256": "032d6460c538ea401aef09d1b6250735c1a1d8d38c3429af2538c6fe1036a084",
+  "lr_storage": "original_hdd_paths",
+  "mil_forward_calls": 5731,
+  "parameters_added": 34304,
+  "raconv": {
+    "mode": "rac_local",
+    "calls": 5731,
+    "last_n": 22,
+    "max_n": 61,
+    "full_wsi_calls": 5731,
+    "params": 34304
+  }
+}
