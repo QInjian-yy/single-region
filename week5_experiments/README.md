@@ -1,6 +1,6 @@
 # 第五周实验
 
-CAMELYON16 Seed123 五折实验。此目录收录此前五折平均 Test AUC 高于 RankAttn 基线（0.841456117）的 8 组实验，以及以 Sharpen-Less 为直接对照的两组 RAConv 消融。
+CAMELYON16 Seed123 五折实验。此目录收录此前五折平均 Test AUC 高于 RankAttn 基线（0.841456117）的 9 组实验，以及以 Sharpen-Less 为直接对照的两组 RAConv 消融。
 
 Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Val AUC 和各项百分比均为五折均值。每折按验证 AUC 选 checkpoint，按验证集 BACC 选分类阈值。各指标列的最高值以粗体标出，Test AUC 按均值比较。
 
@@ -13,6 +13,7 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 | [meanmix05_sharpen](s123_rankattn_meanmix05_sharpen_hdd_5fold_20261129_142535/summary.json) | `mix=0.05`，`temperature=0.9` | 0.867633 ± 0.057560 | +2.62 | 0.850244 | 76.60 | 75.86 | 71.88 | 79.84 | 70.95 |
 | [ScaleChannel](s123_sharpen_less_scalechannel_hdd_5fold_20261201_102006/summary.json) | Sharpen-Less + 融合前通道门控（新增 16,912 参数） | 0.860550 ± 0.054587 | +1.91 | 0.858093 | **81.93** | **80.16** | 70.62 | 89.69 | **76.12** |
 | [meanmix05](s123_rankattn_meanmix05_hdd_5fold_20261129_012213/summary.json) | `mix=0.05` | 0.857541 ± 0.036766 | +1.61 | 0.864878 | 79.39 | 77.70 | 68.75 | 86.65 | 73.12 |
+| [RegionMoE](s123_sharpen_less_regionmoe_hdd_5fold_20261202_095933/summary.json) | Sharpen-Less + 融合前的三专家残差模块（新增 52,272 参数） | 0.847877 ± 0.031583 | +0.64 | 0.870703 | 77.89 | 76.96 | 71.88 | 82.05 | 72.59 |
 | [sharpen_more](s123_rankattn_sharpen_more_hdd_5fold_20261130_012508/summary.json) | `mix=0.05`，`temperature=0.875` | 0.846960 ± 0.069820 | +0.55 | 0.864937 | 81.69 | 79.36 | 66.88 | **91.85** | 74.69 |
 | [meanmix05_ctx](s123_rankattn_meanmix05_ctx_hdd_5fold_20261129_140442/summary.json) | `mix=0.05`，`context_mix=0.05`，`cosine_temperature=0.25` | 0.844762 ± 0.039953 | +0.33 | 0.868433 | 77.11 | 75.90 | 69.38 | 82.42 | 70.94 |
 | [RAConv Global](s123_sharpen_less_rac_global_hdd_5fold_20261130_192946/summary.json) | Sharpen-Less + RAConv，同 WSI 的 LR 互连 | 0.843429 ± 0.053860 | +0.20 | 0.867017 | 81.17 | 78.92 | 66.88 | 90.96 | 74.30 |
@@ -29,7 +30,8 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 | meanmix05_sharpen | 0.883832 | 0.873338 | **0.935505** | 0.776263 | 0.869226 |
 | ScaleChannel | **0.924932** | 0.804854 | 0.900598 | 0.805519 | 0.866848 |
 | meanmix05 | 0.881793 | 0.827128 | 0.903923 | 0.815824 | 0.859035 |
-| sharpen_more | 0.902174 | 0.735040 | 0.873670 | **0.824801** | **0.899117** |
+| RegionMoE | 0.882473 | 0.805519 | 0.857048 | **0.825798** | 0.868546 |
+| sharpen_more | 0.902174 | 0.735040 | 0.873670 | 0.824801 | **0.899117** |
 | meanmix05_ctx | 0.857337 | 0.816489 | 0.907912 | 0.808511 | 0.833560 |
 | RAConv Global | 0.848845 | 0.784574 | 0.914561 | 0.796543 | 0.872622 |
 | dynamicrank | 0.873302 | 0.832447 | 0.844082 | 0.798870 | 0.867527 |
@@ -47,6 +49,12 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 在 Sharpen-Less 的 LR/HR 特征融合前，用同一张 WSI 的 Region 特征均值和最大值生成通道门控。两路统计量共享一个 512→16→512 的 MLP。五折沿用 Sharpen-Less 的训练配置和 Top-4 HR 缓存。
 
 相对 Sharpen-Less，五折平均 Test AUC 下降 0.75 个百分点。按各自验证集选出的阈值，ScaleChannel 的 ACC 为 81.93%，BACC 为 80.16%。393 张测试切片合计少误报 18 张正常切片，多漏检 7 张肿瘤切片。
+
+## RegionMoE
+
+在 Sharpen-Less 的 LR/HR 拼接特征进入融合层前加入 3 个独立的专家网络。每个专家选择当前切片中路由得分最高的一半 Region，数量向上取整，再将加权后的专家输出加回对应 Region 的原始特征。各折使用与 Sharpen-Less 一致的划分、训练配置和 Top-4 HR 缓存索引。
+
+以 Sharpen-Less 为直接对照，RegionMoE 的五折平均 Test AUC 下降 2.02 个百分点，折间标准差从 0.037509 降到 0.031583。Fold 0 和 Fold 3 改善，Fold 1 的降幅最大（−6.91 个百分点）。按各自验证集选出的阈值，两版均误报 42 张正常切片，RegionMoE 多漏检 5 张肿瘤切片。
 
 ## 记录说明
 

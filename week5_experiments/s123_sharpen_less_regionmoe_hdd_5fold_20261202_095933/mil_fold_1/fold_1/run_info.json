@@ -1,0 +1,24 @@
+{
+  "experiment_id": "EXP-20261202-111226-210c1e21802e",
+  "started_at": "2026-12-02T11:12:26.167396+08:00",
+  "fold": 1,
+  "git_commit": "079a232d101b83f6aa30695143d6b251ed108636",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "status": "completed",
+  "model": "c16-e2e-lrhr-scale-projection-selector-rank-v1-meanmix05_sharpen-v1-sharpen_less-regionmoe-v1",
+  "split_protocol": "camil_5fold",
+  "training_entry": "multiscale_rankattn_regionmoe_train.py:meanmix05_sharpen",
+  "optimizer": "adamw",
+  "patient_grouping": "slide_id_proxy_NO_PATIENT_LEVEL_GUARANTEE",
+  "split_counts": {
+    "train": 235,
+    "val": 79,
+    "test": 79
+  },
+  "hr_used_at_inference": true,
+  "feature_cache": false,
+  "hr_pixel_cache": true,
+  "hr_patch_selection": "unsupervised_lr_tissue_diverse_v1",
+  "best_epoch": 17,
+  "finished_at": "2026-12-02T12:38:53.436064+08:00"
+}
