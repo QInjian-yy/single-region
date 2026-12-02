@@ -1,0 +1,20 @@
+{
+  "variant": "meanmix05_sharpen",
+  "settings": {
+    "mix": 0.05,
+    "temperature": 0.925
+  },
+  "baseline_auc": 0.8414561170212767,
+  "fold": 2,
+  "cache_index_sha256": "e8da1327b13463b5f9808e25c73253e69a85a77c2bb026e1a1c09cd986627fa7",
+  "lr_storage": "original_hdd_paths",
+  "mil_forward_calls": 10441,
+  "parameters_added": 16912,
+  "scalechannel": {
+    "calls": 10441,
+    "last_n": 41,
+    "max_n": 61,
+    "full_wsi_calls": 10441,
+    "params": 16912
+  }
+}
