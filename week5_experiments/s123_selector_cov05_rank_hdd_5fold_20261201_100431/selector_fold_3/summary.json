@@ -1,0 +1,64 @@
+{
+  "fold": 3,
+  "best_epoch": 1,
+  "original": {
+    "val_loss": 0.6639084379837924,
+    "mean_coverage_at_4": 0.11009717257130644,
+    "lesion_mean_coverage_at_4": 0.6685036953250549,
+    "hits_any": 110,
+    "eligible_any": 139,
+    "hit_at_4_any": 0.7913669064748201,
+    "hits_05": 108,
+    "eligible_05": 139,
+    "hit_at_4_05": 0.7769784172661871,
+    "hits_10": 108,
+    "eligible_10": 139,
+    "hit_at_4_10": 0.7769784172661871
+  },
+  "improved": {
+    "val_loss": 0.859036412661946,
+    "mean_coverage_at_4": 0.11660214763584931,
+    "lesion_mean_coverage_at_4": 0.7080015312451468,
+    "hits_any": 114,
+    "eligible_any": 139,
+    "hit_at_4_any": 0.8201438848920863,
+    "hits_05": 113,
+    "eligible_05": 139,
+    "hit_at_4_05": 0.8129496402877698,
+    "hits_10": 113,
+    "eligible_10": 139,
+    "hit_at_4_10": 0.8129496402877698
+  },
+  "recipe": {
+    "coverage_threshold": 0.05,
+    "ignore_label": -1,
+    "rank_weight": 0.1,
+    "margin": 0.5,
+    "rank_k": 4,
+    "epochs": 20,
+    "patience": 4,
+    "seed": 1,
+    "checkpoint_selection": "hit_at_4_any_then_masked_val_bce",
+    "small_only_policy": "ignore_partial_cells_no_fallback"
+  },
+  "stats": {
+    "train": {
+      "regions": 3043,
+      "positive_cells": 49412,
+      "negative_cells": 3063574,
+      "ignored_cells": 3046,
+      "lesion_regions": 353,
+      "positive_regions": 349,
+      "small_only_regions": 4
+    },
+    "val": {
+      "regions": 844,
+      "positive_cells": 36313,
+      "negative_cells": 826822,
+      "ignored_cells": 1121,
+      "lesion_regions": 139,
+      "positive_regions": 139,
+      "small_only_regions": 0
+    }
+  }
+}

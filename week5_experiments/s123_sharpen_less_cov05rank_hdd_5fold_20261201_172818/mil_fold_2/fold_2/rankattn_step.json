@@ -1,0 +1,13 @@
+{
+  "variant": "meanmix05_sharpen",
+  "settings": {
+    "mix": 0.05,
+    "temperature": 0.925
+  },
+  "baseline_auc": 0.8414561170212767,
+  "fold": 2,
+  "cache_index_sha256": "a421211dc5c61df1ad3315ac7db89dd4767d5b41df90245bb5dc55c67b76edd6",
+  "lr_storage": "original_hdd_paths",
+  "mil_forward_calls": 8557,
+  "parameters_added": 0
+}

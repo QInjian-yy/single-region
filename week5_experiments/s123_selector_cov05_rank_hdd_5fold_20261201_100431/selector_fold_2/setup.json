@@ -1,0 +1,52 @@
+{
+  "recipe": {
+    "coverage_threshold": 0.05,
+    "ignore_label": -1,
+    "rank_weight": 0.1,
+    "margin": 0.5,
+    "rank_k": 4,
+    "epochs": 20,
+    "patience": 4,
+    "seed": 1,
+    "checkpoint_selection": "hit_at_4_any_then_masked_val_bce",
+    "small_only_policy": "ignore_partial_cells_no_fallback"
+  },
+  "stats": {
+    "train": {
+      "regions": 3065,
+      "positive_cells": 81478,
+      "negative_cells": 3053802,
+      "ignored_cells": 3280,
+      "lesion_regions": 402,
+      "positive_regions": 399,
+      "small_only_regions": 3
+    },
+    "val": {
+      "regions": 751,
+      "positive_cells": 23495,
+      "negative_cells": 744609,
+      "ignored_cells": 920,
+      "lesion_regions": 99,
+      "positive_regions": 98,
+      "small_only_regions": 1
+    }
+  },
+  "reference": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_scaleproj_lrselect_folds1to4_20261126_150313/selector_fold_2/selector.pt",
+  "reference_metrics": {
+    "val_loss": 0.46327119167953607,
+    "mean_coverage_at_4": 0.09528810230794346,
+    "lesion_mean_coverage_at_4": 0.7228420690228843,
+    "hits_any": 81,
+    "eligible_any": 99,
+    "hit_at_4_any": 0.8181818181818182,
+    "hits_05": 80,
+    "eligible_05": 98,
+    "hit_at_4_05": 0.8163265306122449,
+    "hits_10": 80,
+    "eligible_10": 98,
+    "hit_at_4_10": 0.8163265306122449
+  },
+  "lr": 0.0001,
+  "batch_size": 16,
+  "pos_weight": 37.480079650878906
+}

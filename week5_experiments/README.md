@@ -1,8 +1,8 @@
 # 第五周实验
 
-CAMELYON16 Seed123 五折实验。此目录收录此前五折平均 Test AUC 高于 RankAttn 基线（0.841456117）的 9 组实验，另收录以 Sharpen-Less 为直接对照的两组 RAConv 消融和两组 ConvNeXt-Tiny 编码器实验。
+CAMELYON16 Seed123 五折实验。此目录收录此前五折平均 Test AUC 高于 RankAttn 基线（0.841456117）的 9 组实验，另收录以 Sharpen-Less 为直接对照的两组 RAConv 消融、两组 ConvNeXt-Tiny 编码器实验和 Cov05Rank 下游分类对照，并附上新取块器的五折验证记录。
 
-Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Val AUC 和各项百分比均为五折均值。每折按验证 AUC 选 checkpoint，按验证集 BACC 选分类阈值。各指标列的最高值以粗体标出，Test AUC 按均值比较。
+Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Val AUC 和各项百分比均为五折均值。分类模型每折按验证 AUC 选 checkpoint，按验证集 BACC 选分类阈值。各指标列的最高值以粗体标出，Test AUC 按均值比较。
 
 ## 五折汇总
 
@@ -19,8 +19,9 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 | [sharpen_more](s123_rankattn_sharpen_more_hdd_5fold_20261130_012508/summary.json) | `mix=0.05`，`temperature=0.875` | 0.846960 ± 0.069820 | +0.55 | 0.864937 | 81.69 | 79.36 | 66.88 | **91.85** | 74.69 |
 | [meanmix05_ctx](s123_rankattn_meanmix05_ctx_hdd_5fold_20261129_140442/summary.json) | `mix=0.05`，`context_mix=0.05`，`cosine_temperature=0.25` | 0.844762 ± 0.039953 | +0.33 | 0.868433 | 77.11 | 75.90 | 69.38 | 82.42 | 70.94 |
 | [RAConv Global](s123_sharpen_less_rac_global_hdd_5fold_20261130_192946/summary.json) | Sharpen-Less + RAConv，同 WSI 的 LR 互连 | 0.843429 ± 0.053860 | +0.20 | 0.867017 | 81.17 | 78.92 | 66.88 | 90.96 | 74.30 |
-| [dynamicrank](s123_sharpen_less_dynamicrank_hdd_5fold_20261130_105328/summary.json) | Sharpen-Less + `dynamicrank`（新增 8,208 参数） | 0.843246 ± 0.029914 | +0.18 | **0.874811** | 78.89 | 77.78 | 71.88 | 83.69 | 73.24 |
+| [dynamicrank](s123_sharpen_less_dynamicrank_hdd_5fold_20261130_105328/summary.json) | Sharpen-Less + `dynamicrank`（新增 8,208 参数） | 0.843246 ± 0.029914 | +0.18 | 0.874811 | 78.89 | 77.78 | 71.88 | 83.69 | 73.24 |
 | [meanmix](s123_rankattn_meanmix_hdd_5fold_20261128_133429/summary.json) | `mix=0.1` | 0.843186 ± 0.024524 | +0.17 | 0.866247 | 77.87 | 77.32 | 74.38 | 80.26 | 73.03 |
+| [Cov05Rank](s123_sharpen_less_cov05rank_hdd_5fold_20261201_172818/summary.json) | Sharpen-Less + Cov05Rank 取块器生成的 HR 缓存 | 0.833028 ± 0.070599 | -0.84 | **0.879604** | 80.66 | 78.58 | 67.50 | 89.66 | 73.50 |
 | [RAConv Local](s123_sharpen_less_rac_local_hdd_5fold_20261130_192946/summary.json) | Sharpen-Less + RAConv，Region 内五节点图 | 0.822017 ± 0.061686 | -1.94 | 0.871485 | 79.65 | 77.35 | 65.00 | 89.69 | 72.29 |
 
 ## 逐折 Test AUC
@@ -40,6 +41,7 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 | RAConv Global | 0.848845 | 0.784574 | 0.914561 | 0.796543 | 0.872622 |
 | dynamicrank | 0.873302 | 0.832447 | 0.844082 | 0.798870 | 0.867527 |
 | meanmix | 0.841712 | 0.828125 | 0.865027 | 0.811503 | 0.869565 |
+| Cov05Rank | 0.873981 | 0.782912 | 0.886968 | 0.733710 | 0.887568 |
 | RAConv Local | 0.841372 | 0.737367 | 0.886968 | 0.780585 | 0.863791 |
 
 ## RAConv 消融
@@ -64,6 +66,21 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 
 两组均将 Sharpen-Less 的 ResNet18 换为 ConvNeXt-Tiny。编码器初始学习率从 `1e-5` 减半到 `5e-6` 后，五折平均 Test AUC 提高 0.69 个百分点。相对 Sharpen-Less，两组分别低 1.74 和 1.04 个百分点。减半组的 YAML 记录基础学习率 `1e-5`，实际训练入口在创建优化器后将编码器参数组的学习率减半，分类头初始学习率保持 `2e-4`。
 
+## Cov05Rank 取块器与下游分类
+
+取块器根据 LR 图像为每个 Region 的 32×32 个候选位置打分，再从原生 HR 区域裁出得分最高的 4 个 256×256 patch。训练时，病灶覆盖率达到 5% 的候选块为正样本，零覆盖为负样本，中间的部分覆盖块忽略。损失由掩码 BCE 和权重为 0.1 的困难负样本排序损失组成。[取块器源码](../E2E_MultiScale_OptIn/lr_lesion_selector_cov05_rank.py) · [五折启动脚本](../E2E_MultiScale_OptIn/launch_selector_cov05_rank_5fold.sh)
+
+取块指标来自各折训练部分内单独划出的验证组。Hit@4 按 Region 计，四块中至少一块达到相应覆盖条件即记为命中。下表为五折均值。[取块器五折汇总](s123_selector_cov05_rank_hdd_5fold_20261201_100431/summary.json)
+
+| 验证指标 | 原取块器 | Cov05Rank | 变化（百分点） |
+| --- | ---: | ---: | ---: |
+| Hit@4，任意病灶重叠 | 76.01% | 77.93% | +1.92 |
+| Hit@4，覆盖率 ≥ 5% | 75.08% | 75.53% | +0.44 |
+| Hit@4，覆盖率 ≥ 10% | 75.66% | 76.09% | +0.43 |
+| 病灶 Region 的 Top-4 平均覆盖率 | 61.43% | 61.66% | +0.23 |
+
+下游分类沿用 Sharpen-Less 的五折划分、训练配置和池化设置，改用 Cov05Rank 生成的逐折 HR 缓存。五折平均 Test AUC 从 0.868063 降至 0.833028（-3.50 个百分点），降幅主要来自 Fold 1 和 Fold 3。按各自验证集选出的阈值，393 张测试切片中的误报由 42 张降至 24 张，漏检由 40 张增至 52 张。[下游分类五折汇总](s123_sharpen_less_cov05rank_hdd_5fold_20261201_172818/summary.json)
+
 ## 参考文献与实验版本
 
 下表中的实验以 Sharpen-Less 为直接对照，将参考文献中的模块思路或编码器适配到 CAMELYON16 Seed123 五折流程中。四篇论文的 PDF 收录在 [references](references/)。
@@ -79,6 +96,6 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 
 `dynamicrank` 的直接对照是 Sharpen-Less。五折平均 Test AUC 为 0.843246，相对直接对照 0.868063 的变化为 -2.48 个百分点。
 
-本周各实验读取机械盘上的原始 LR 图像。RankAttn 基线的 LR 图像来自 SSD 镜像。各折划分、WSI 标签、训练配置和 Top-4 HR 缓存索引与对应基线记录一致。
+本周各实验读取机械盘上的原始 LR 图像。RankAttn 基线的 LR 图像来自 SSD 镜像。各折划分和 WSI 标签与对应基线记录一致。Cov05Rank 下游分类使用新取块器生成的 Top-4 HR 缓存。
 
 `rankattn_step.json` 记录各折的池化设置与 HR 缓存索引哈希。`data_provenance.json` 记录实际缓存路径与数据来源。`run_info.json` 中的取块方法字段沿用了旧名称。

@@ -1,0 +1,14 @@
+{
+  "loss": 0.5661308092948718,
+  "auc": 0.8739809782608696,
+  "acc": 0.8076923076923077,
+  "bacc": 0.8036684782608696,
+  "sensitivity": 0.78125,
+  "specificity": 0.8260869565217391,
+  "fold": 0,
+  "split": "test",
+  "checkpoint_epoch": 18,
+  "slide_count": 78,
+  "best_val_auc": 0.9089095744680851,
+  "decision_threshold": 0.07531410828232765
+}

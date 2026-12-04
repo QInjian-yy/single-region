@@ -1,0 +1,41 @@
+{
+  "variant": "meanmix05_sharpen",
+  "baseline_auc": 0.8414561170212767,
+  "folds": [
+    {
+      "fold": 0,
+      "config_source": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_hrk4_noema_scaleproj_lrselect_rankattn_5fold_20261127_101829/mil_fold_0/fold_0/config.yaml",
+      "hr_cache": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/hr_cache/s123_selector_cov05_rank_20261201_100431/fold_0",
+      "hr_cache_sha256": "cda07b5b44d4c8cb0737b38dcdc46d4803be0bd5e9f7fbfce89247f440bac53c"
+    },
+    {
+      "fold": 1,
+      "config_source": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_hrk4_noema_scaleproj_lrselect_rankattn_5fold_20261127_101829/mil_fold_1/fold_1/config.yaml",
+      "hr_cache": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/hr_cache/s123_selector_cov05_rank_20261201_100431/fold_1",
+      "hr_cache_sha256": "63d569d7845485bbd5185d3d0890c9fdf8b60c5618f4ea06f00d0fb9faa4b066"
+    },
+    {
+      "fold": 2,
+      "config_source": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_hrk4_noema_scaleproj_lrselect_rankattn_5fold_20261127_101829/mil_fold_2/fold_2/config.yaml",
+      "hr_cache": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/hr_cache/s123_selector_cov05_rank_20261201_100431/fold_2",
+      "hr_cache_sha256": "a421211dc5c61df1ad3315ac7db89dd4767d5b41df90245bb5dc55c67b76edd6"
+    },
+    {
+      "fold": 3,
+      "config_source": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_hrk4_noema_scaleproj_lrselect_rankattn_5fold_20261127_101829/mil_fold_3/fold_3/config.yaml",
+      "hr_cache": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/hr_cache/s123_selector_cov05_rank_20261201_100431/fold_3",
+      "hr_cache_sha256": "c0925a421a153b110a64565faeb69b86e876ca91c2697f35671cfa0b3941fee6"
+    },
+    {
+      "fold": 4,
+      "config_source": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_hrk4_noema_scaleproj_lrselect_rankattn_5fold_20261127_101829/mil_fold_4/fold_4/config.yaml",
+      "hr_cache": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/hr_cache/s123_selector_cov05_rank_20261201_100431/fold_4",
+      "hr_cache_sha256": "17f9e272334d184e2178da2141093ad6d7e14984728866be85492c250714caa9"
+    }
+  ],
+  "protocol_dir": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/data_protocols/camil_5fold_seed123_sourcestrat",
+  "lr_roots": [
+    "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_train",
+    "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/c16_native_l1_8192_l5_512_tissue20_jpg90_nonoverlap_v2_test"
+  ]
+}
