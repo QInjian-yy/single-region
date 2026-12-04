@@ -64,6 +64,17 @@ Test AUC 为五折均值 ± 样本标准差，Δ AUC 以 RankAttn 为参照。Va
 
 两组均将 Sharpen-Less 的 ResNet18 换为 ConvNeXt-Tiny。编码器初始学习率从 `1e-5` 减半到 `5e-6` 后，五折平均 Test AUC 提高 0.69 个百分点。相对 Sharpen-Less，两组分别低 1.74 和 1.04 个百分点。减半组的 YAML 记录基础学习率 `1e-5`，实际训练入口在创建优化器后将编码器参数组的学习率减半，分类头初始学习率保持 `2e-4`。
 
+## 参考文献与实验版本
+
+下表中的实验以 Sharpen-Less 为直接对照，将参考文献中的模块思路或编码器适配到 CAMELYON16 Seed123 五折流程中。四篇论文的 PDF 收录在 [references](references/)。
+
+| 参考文献 | 对应实验版本 | 实际改动 |
+| --- | --- | --- |
+| [H²-MIL（AAAI 2022）](references/H2-MIL_AAAI_2022.pdf) | [RAConv Local](s123_sharpen_less_rac_local_hdd_5fold_20261130_192946/summary.json)、[RAConv Global](s123_sharpen_less_rac_global_hdd_5fold_20261130_192946/summary.json) | 适配分辨率感知注意力卷积（RAConv）。Local 在同一 Region 内连接 LR 和 HR 节点，Global 再连接同一 WSI 内不同 Region 的 LR 节点。 |
+| [CAMIL（Bioinformatics 2025）](references/CAMIL_Bioinformatics_2025.pdf) | [ScaleChannel](s123_sharpen_less_scalechannel_hdd_5fold_20261201_102006/summary.json) | 借鉴 MCAB 的通道注意力思路，用同一张切片内 Region 特征的均值和最大值生成 LR/HR 融合前的通道门控。 |
+| [PAMoE（CVPR 2025）](references/PAMoE_CVPR_2025.pdf) | [RegionMoE](s123_sharpen_less_regionmoe_hdd_5fold_20261202_095933/summary.json) | 借鉴专家选择路由。三个专家各自选取得分最高的一半 Region，将加权输出加回原特征。 |
+| [ConvNeXt（CVPR 2022）](references/ConvNeXt_CVPR_2022.pdf) | [ConvNeXt-Tiny 1e-5](s123_sharpen_less_convnext_tiny_hdd_5fold_20261203_151818/summary.json)、[ConvNeXt-Tiny 5e-6](s123_sharpen_less_convnext_enchalflr_hdd_5fold_20261204_005019/summary.json) | 用第一代 ConvNeXt-Tiny 替换 ResNet18 编码器，比较两种编码器初始学习率。 |
+
 ## 记录说明
 
 `dynamicrank` 的直接对照是 Sharpen-Less。五折平均 Test AUC 为 0.843246，相对直接对照 0.868063 的变化为 -2.48 个百分点。
