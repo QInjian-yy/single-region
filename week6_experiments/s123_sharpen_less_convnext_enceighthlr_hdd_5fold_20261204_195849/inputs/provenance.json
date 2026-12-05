@@ -1,0 +1,19 @@
+{
+  "baseline": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_rankattn_sharpen_less_hdd_5fold_20261130_012508",
+  "baseline_auc_mean": 0.8680634250693803,
+  "pretrained_weights": {
+    "path": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/pretrained_weights/convnext_tiny-983f1562.pth",
+    "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d"
+  },
+  "sources": {
+    "E2E_MultiScale_OptIn/multiscale_sharpen_less_convnext_enceighthlr_train.py": "c6f98f99ff53849167da7f54b70b9933b971a7ea400fec9d557b1bd91c330ebf",
+    "E2E_MultiScale_OptIn/multiscale_sharpen_less_convnext_model.py": "4439132448a0151a2bd0766b6636253c739a393dff64292e8a07c795e1fcd33f",
+    "E2E_MultiScale_OptIn/launch_sharpen_less_convnext_5fold.sh": "eec72c1a526cda435ab38e22effc21abe9ff6a6c80e90a4cadd5ad995bb763a4",
+    "E2E_MultiScale_OptIn/multiscale_train.py": "e8c6b66a47c30dbd407747a6e8019c9eb88d5ccae45a5873232311df599d7041",
+    "E2E_MultiScale_OptIn/multiscale_selector_rank_attention_train.py": "69b22725c0115006f829793a182e8bfef420ed855653e8b8a5054104f7777c4b",
+    "E2E_MultiScale_OptIn/multiscale_rankattn_sharpnext_train.py": "1eb8229c8bdeb9199a35dd63151b84e115a2e92873bc85fb4b1894b82c4375b5",
+    "models/shared_resnet_sr.py": "22f410782445b8c194212b043a26158f3d17e97b71b9609bef494d2432578d5f",
+    "E2E_MultiScale_OptIn/multiscale_scale_projection_train.py": "ab5b65933892b1c2d495d4d02e2f87d503d4d0bc40a383bcfa7978768ecb354b",
+    "E2E_MultiScale_OptIn/multiscale_rankattn_sharpen_model.py": "a1cf0725c9bb60df9a9e89ead2fc8213086ba160431ff57bf7e58dc21d84ea6c"
+  }
+}
