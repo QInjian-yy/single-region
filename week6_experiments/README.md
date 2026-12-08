@@ -1,6 +1,6 @@
 # 第六周实验
 
-CAMELYON16 Seed123 五折实验。本周归档三组 Sharpen-Less 实验。两组 ConvNeXt-Tiny 比较编码器初始学习率，一组 InceptionNeXt Tiny 评估更换骨干，并接入 FastRAM V1。三组使用相同的划分、WSI 标签、HDD 原始 LR 图像和 Top-4 HR 取块缓存。训练种子为 `1`，SR 关闭。
+CAMELYON16 Seed123 五折实验。本周归档四组 Sharpen-Less 实验，包含两组 ImageNet ConvNeXt-Tiny 学习率对照、一组 InceptionNeXt Tiny 骨干实验和一组 DINOv3 ConvNeXt-Tiny 预训练实验。四组使用相同的划分、WSI 标签、HDD 原始 LR 图像和 Top-4 HR 取块缓存。训练种子为 `1`，SR 关闭。
 
 Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为五折均值，肿瘤 F1 按肿瘤正类计算。每折按验证 AUC 选 checkpoint，按验证集 BACC 选分类阈值。各列最高值以粗体标出，Test AUC 按均值比较。
 
@@ -11,6 +11,7 @@ Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为�
 | [ConvNeXt-Tiny 2.5e-6](s123_sharpen_less_convnext_encquarterlr_hdd_5fold_20261204_094737/summary.json) | 编码器 1/4 LR | **0.876549** ± 0.035904 | 0.861082 | **82.44** | **79.91** | **66.25** | **93.56** | **75.44** |
 | [ConvNeXt-Tiny 1.25e-6](s123_sharpen_less_convnext_enceighthlr_hdd_5fold_20261204_195849/summary.json) | 编码器 1/8 LR | 0.847105 ± 0.054856 | **0.863195** | 80.66 | 77.92 | 63.12 | 92.72 | 72.50 |
 | [InceptionNeXt Tiny 2.5e-6](s123_sharpen_less_inceptionnext_tiny_encquarterlr_fastram_v1_5fold_20261205_161322/summary.json) | 更换骨干，FastRAM V1 | 0.835254 ± 0.051624 | 0.846931 | 80.40 | 77.48 | 61.88 | 93.09 | 71.83 |
+| [DINOv3 ConvNeXt-Tiny 1e-5](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/summary.json) | 失败尝试，DINOv3 预训练，FastRAM V1 | 0.613386 ± 0.066440 | 0.662845 | 59.26 | 57.61 | 48.75 | 66.48 | 47.68 |
 
 ## 逐折 Test AUC
 
@@ -19,6 +20,7 @@ Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为�
 | ConvNeXt-Tiny 2.5e-6 | **0.898777** | **0.860705** | 0.879654 | **0.825133** | **0.918478** |
 | ConvNeXt-Tiny 1.25e-6 | 0.882812 | 0.810173 | **0.898604** | 0.769614 | 0.874321 |
 | InceptionNeXt Tiny 2.5e-6 | 0.816576 | 0.800199 | 0.889960 | 0.779588 | 0.889946 |
+| DINOv3 ConvNeXt-Tiny 1e-5 | 0.615149 | 0.616689 | 0.702460 | 0.617686 | 0.514946 |
 
 ## ConvNeXt-Tiny 编码器学习率
 
@@ -32,8 +34,18 @@ Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为�
 
 FastRAM V1 为 LR 和 HR 共用的增强前像素缓存分配 8 GiB 上限。预取关闭。五折从第 2 轮起缓存命中率均为 100%，热缓存下平均 132.8 秒/轮，像素缓存峰值 7.83 GiB。 [Fold 0 性能日志](s123_sharpen_less_inceptionnext_tiny_encquarterlr_fastram_v1_5fold_20261205_161322/mil_fold_0/fold_0/perf_epochs.jsonl)
 
+## DINOv3 ConvNeXt-Tiny 1e-5（失败尝试）
+
+此组使用 DINOv3 `convnext_tiny.dinov3_lvd1689m` 初始化同一个 torchvision ConvNeXt-Tiny，编码器实际初始 LR 为 `1e-5`，分类头为 `2e-4`。原来的冻结范围、均值与标准差读出、RankAttn、Fusion 和 Sharpen-Less 沿用。FastRAM V1 使用 8 GiB 共享像素缓存，预取关闭。五折均完成验证选模和测试。 [权重与训练配置记录](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/inputs/provenance.json)
+
+逐张重算验证和测试 AUC 与归档一致，两组的对应验证和测试切片、标签、Region 数量、数据来源记录以及各折 HR Top-4 缓存一致。相对 ImageNet `2.5e-6`，五折验证 AUC 与测试 AUC 均逐折下降，均值分别低 19.82 和 26.32 个百分点。Fold 4 的 Test AUC 下降最多，从 0.918478 降到 0.514946。AUC 衡量连续预测分数的排序，下降反映这组配置对正常和肿瘤切片的区分变弱。
+
+在各折验证集选出的阈值下，合计 393 张测试切片的误报由 15 张增到 78 张，漏检由 54 张增到 82 张。Fold 3 的阈值为 0.9155，漏检了 25/32 张肿瘤切片，敏感度为 21.88%。这说明不同折的阈值下错误分布也有明显差异。 [Fold 3 测试预测](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/mil_fold_3/fold_3/test_predictions.csv)
+
+这项对照同时改变了预训练权重和编码器初始 LR。归档结论适用于 DINOv3 与 `1e-5` 的组合。两项变化各自的影响，以及 DINOv3 对现有冻结范围和特征读出的适配性，仍需独立对照验证。
+
 ## 记录说明
 
-两组 ConvNeXt-Tiny 的 YAML 记录基础编码器 LR `1e-5`。归档的 Python 入口在创建 AdamW 时将编码器参数组的初始 LR 分别乘以 `0.25` 和 `0.125`，并在首个优化器更新前校验学习率。分类头初始 LR 为 `2e-4`。 [1/4 LR 入口](s123_sharpen_less_convnext_encquarterlr_hdd_5fold_20261204_094737/inputs/multiscale_sharpen_less_convnext_encquarterlr_train.py) · [1/8 LR 入口](s123_sharpen_less_convnext_enceighthlr_hdd_5fold_20261204_195849/inputs/multiscale_sharpen_less_convnext_enceighthlr_train.py)
+两组 ImageNet ConvNeXt-Tiny 的 YAML 记录基础编码器 LR `1e-5`。归档的 Python 入口在创建 AdamW 时将编码器参数组的初始 LR 分别乘以 `0.25` 和 `0.125`，并在首个优化器更新前校验学习率。分类头初始 LR 为 `2e-4`。 [1/4 LR 入口](s123_sharpen_less_convnext_encquarterlr_hdd_5fold_20261204_094737/inputs/multiscale_sharpen_less_convnext_encquarterlr_train.py) · [1/8 LR 入口](s123_sharpen_less_convnext_enceighthlr_hdd_5fold_20261204_195849/inputs/multiscale_sharpen_less_convnext_enceighthlr_train.py)
 
-各组包含五折汇总，以及每折的配置、数据来源、训练历史、验证预测、测试指标和逐张测试预测。ConvNeXt-Tiny 两组附训练入口与模型源码快照，InceptionNeXt Tiny 附每折 FastRAM 性能日志。
+各组包含五折汇总，以及每折的配置、数据来源、训练历史、验证预测、测试指标和逐张测试预测。两组 ImageNet ConvNeXt-Tiny 附训练入口与模型源码快照，InceptionNeXt Tiny 和 DINOv3 ConvNeXt-Tiny 附每折 FastRAM 性能日志。
