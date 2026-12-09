@@ -1,0 +1,26 @@
+{
+  "variant": "a",
+  "query_output_gate": false,
+  "added_parameters": 65536,
+  "reference_run": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_sharpen_less_convnext_encquarterlr_hdd_5fold_20261204_094737",
+  "reference_test_auc": 0.8765494912118409,
+  "encoder_lr": 2.5e-06,
+  "head_lr": 0.0002,
+  "fast_data": {
+    "cache_bytes": 8589934592,
+    "prefetch_depth": 0,
+    "workers": 2,
+    "benchmark_epochs": null
+  },
+  "pretrained_weights": {
+    "path": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/pretrained_weights/convnext_tiny-983f1562.pth",
+    "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d"
+  },
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
