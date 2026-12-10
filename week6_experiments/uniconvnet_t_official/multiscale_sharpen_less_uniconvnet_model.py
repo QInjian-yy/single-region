@@ -21,10 +21,22 @@ class SharedUniConvNetTEncoder(nn.Module):
         self.model = UniConvNet_T(pretrained=False, drop_path_rate=0.0)
         dtype_types = {type(np.dtype(dtype)) for dtype in (np.float64, np.float32, np.int64, np.int32)}
         multiarray = np._core.multiarray if hasattr(np, "_core") else np.core.multiarray
-        safe_globals = [argparse.Namespace, np.dtype, *dtype_types,
-                        (multiarray.scalar, "numpy.core.multiarray.scalar")]
-        with torch.serialization.safe_globals(safe_globals):
+        scalar = multiarray.scalar
+        scalar_module = scalar.__module__
+        # NumPy 2 moved the implementation to numpy._core, while these official
+        # weights were pickled under NumPy 1's numpy.core module path.
+        if scalar_module != "numpy.core.multiarray":
+            scalar.__module__ = "numpy.core.multiarray"
+        safe_globals = [argparse.Namespace, np.dtype, *dtype_types, scalar]
+        previous_safe_globals = torch.serialization.get_safe_globals()
+        torch.serialization.add_safe_globals(safe_globals)
+        try:
             checkpoint = torch.load(Path(config["weights_path"]), map_location="cpu", weights_only=True)
+        finally:
+            scalar.__module__ = scalar_module
+            torch.serialization.clear_safe_globals()
+            if previous_safe_globals:
+                torch.serialization.add_safe_globals(previous_safe_globals)
         state = checkpoint.get("model", checkpoint)
         expected = self.model.state_dict()
         loaded = self.model.load_state_dict(state, strict=True)

@@ -30,6 +30,8 @@ SOURCE_COMMIT = "5d66e8954a9f4836856f2fb596b8e9358d87b2ad"
 WEIGHT_SHA256 = "f99d170a33140f1af579606fd1d04b28527ba29568ca10b49d94ae47bef2cc2b"
 ENCODER_LR, HEAD_LR = 2.5e-6, 2e-4
 VARIANT = "sharpen_less_uniconvnet_t_official_fastram_v1"
+GENERATED_SOURCE_PARTS = {"__pycache__", "build"}
+GENERATED_SOURCE_SUFFIXES = {".pyc", ".pyo", ".so", ".o", ".obj", ".a", ".dll", ".pyd", ".lib"}
 
 
 def sha256(path):
@@ -38,6 +40,18 @@ def sha256(path):
         for block in iter(lambda: f.read(1024 * 1024), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def operator_source_files(directory):
+    """Hash every textual upstream operator file, including headers such as .cuh."""
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file() or path.suffix in GENERATED_SOURCE_SUFFIXES:
+            continue
+        relative = path.relative_to(directory)
+        if any(part in GENERATED_SOURCE_PARTS or part.endswith(".egg-info") for part in relative.parts):
+            continue
+        if b"\0" not in path.read_bytes():
+            yield path
 
 
 def configure_model(config):
@@ -186,10 +200,12 @@ def main(argv=None):
     inputs = args.output / "inputs"
     inputs.mkdir()
     sources = [Path(__file__), HERE / "multiscale_sharpen_less_uniconvnet_model.py",
-               HERE / "UniConvNet.py", HERE / "UNICONVNET_OFFICIAL_INSTALL.md",
-               HERE / "UNICONVNET_OFFICIAL_LICENSE"]
-    sources.extend(path for path in (HERE / "ops_dcnv3").rglob("*")
-                   if path.is_file() and path.suffix in {".py", ".cpp", ".cu", ".h", ".sh"})
+               HERE / "UniConvNet.py", HERE / "verify_uniconvnet_t.py",
+               HERE / "launch_sharpen_less_uniconvnet_5fold.sh",
+               HERE / "archive_uniconvnet_t_official.py",
+               HERE / "UNICONVNET_OFFICIAL_INSTALL.md", HERE / "UNICONVNET_OFFICIAL_LICENSE",
+               HERE / "UNICONVNET_T_DEPLOYMENT.md"]
+    sources.extend(operator_source_files(HERE / "ops_dcnv3"))
     fast.archive.write_json(inputs / "provenance.json", {
         "variant": VARIANT, "reference_run": str(reference),
         "reference_test_auc": fast.REFERENCE_AUC, "folds": folds,

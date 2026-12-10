@@ -8,7 +8,9 @@ This folder is a source archive. It does not contain a dataset, pretrained check
 
 - `multiscale_sharpen_less_uniconvnet_model.py` and `multiscale_sharpen_less_uniconvnet_train.py`: isolated adapter and training entrypoint.
 - `UniConvNet.py` and `ops_dcnv3/`: upstream model and complete Modified DCNv3 CUDA extension sources.
+- `ops_dcnv3/src/cuda/dcnv3_im2col_cuda.cuh`: required CUDA include from the pinned upstream commit.
 - `verify_uniconvnet_t.py`: server-side CUDA forward/backward, precision, optimizer, shape, and memory preflight.
+- `archive_uniconvnet_t_official.py`: refreshes the archive from project code and byte-exact Git blobs at the pinned upstream commit; it inventories all text files instead of filtering source by extension.
 - `launch_sharpen_less_uniconvnet_5fold.sh`: guarded sequential five-fold launcher.
 - `UNICONVNET_T_DEPLOYMENT.md`: ordered server deployment and validation commands.
 - `UNICONVNET_OFFICIAL_INSTALL.md` and `UNICONVNET_OFFICIAL_LICENSE`: upstream install notes and license.
