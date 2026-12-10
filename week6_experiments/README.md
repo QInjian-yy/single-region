@@ -1,6 +1,6 @@
 # 第六周实验
 
-CAMELYON16 Seed123 五折实验。本周归档八组 Sharpen-Less 实验，包含两组 ImageNet ConvNeXt-Tiny 学习率对照、一组 InceptionNeXt Tiny 骨干实验、一组 DINOv3 ConvNeXt-Tiny 预训练实验、两组跨尺度残差注意力消融，以及两组官方特征读出实验。八组使用相同的划分、WSI 标签、HDD 原始 LR 图像和 Top-4 HR 取块缓存。训练种子为 `1`，SR 关闭。
+CAMELYON16 Seed123 五折实验。本周归档八组已完成的 Sharpen-Less 实验，包含两组 ImageNet ConvNeXt-Tiny 学习率对照、一组 InceptionNeXt Tiny 骨干实验、一组 DINOv3 ConvNeXt-Tiny 预训练实验、两组跨尺度残差注意力消融，以及两组官方特征读出实验；另附一项尚未启动的 UniConvNet-T 官方编码器替换实验源码。八组已完成实验使用相同的划分、WSI 标签、HDD 原始 LR 图像和 Top-4 HR 取块缓存。训练种子为 `1`，SR 关闭。
 
 Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为五折均值，肿瘤 F1 按肿瘤正类计算。每折按验证 AUC 选 checkpoint，按验证集 BACC 选分类阈值。各列最高值以粗体标出，Test AUC 按均值比较。
 
@@ -75,3 +75,7 @@ DINOv3 B 的五折 Test AUC 为 `0.770185 ± 0.099609`，比 ImageNet A 低 9.37
 两组 ImageNet ConvNeXt-Tiny 学习率对照的 YAML 记录基础编码器 LR `1e-5`。归档的 Python 入口在创建 AdamW 时将编码器参数组的初始 LR 分别乘以 `0.25` 和 `0.125`，并在首个优化器更新前校验学习率。分类头初始 LR 为 `2e-4`。 [1/4 LR 入口](s123_sharpen_less_convnext_encquarterlr_hdd_5fold_20261204_094737/inputs/multiscale_sharpen_less_convnext_encquarterlr_train.py) · [1/8 LR 入口](s123_sharpen_less_convnext_enceighthlr_hdd_5fold_20261204_195849/inputs/multiscale_sharpen_less_convnext_enceighthlr_train.py)
 
 各组包含五折汇总，以及每折的配置、数据来源、训练历史、验证预测、测试指标和逐张测试预测。两组学习率对照附训练入口与模型源码快照。InceptionNeXt Tiny、DINOv3 ConvNeXt-Tiny 及跨尺度 A/B 附每折 FastRAM 性能日志。
+
+## UniConvNet-T 官方 Encoder（代码已归档，尚未训练）
+
+新增 [UniConvNet-T 独立实验源码](uniconvnet_t_official/)，以五折 Test AUC `0.876549 ± 0.035904` 的历史最佳版本为基础，调用作者官方 UniConvNet-T、官方 `forward_features()`、Global Mean 和 LayerNorm；仅替换 Encoder/Readout，并将 LR/HR ScaleProj 输入改为 `512→256`。包含完整 Modified DCNv3 源码、许可证、权重来源与 SHA-256、验证脚本和服务器部署说明。**目前没有训练指标**；须先在服务器编译官方 CUDA 算子并通过 BF16 前向/反向和最大 WSI Bag 显存验证。预训练权重、数据和 checkpoint 均未归档。
