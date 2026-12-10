@@ -1,0 +1,11 @@
+{
+  "auc": 0.8760190217391304,
+  "acc": 0.8333333333333334,
+  "bacc": 0.8206521739130435,
+  "f1": 0.7868852459016393,
+  "slide_count": 78,
+  "fold": 4,
+  "split": "val",
+  "checkpoint_epoch": 14,
+  "decision_threshold": 0.5
+}

@@ -1,0 +1,26 @@
+{
+  "experiment_id": "EXP-20261209-152442-ff1259440443",
+  "started_at": "2026-12-09T15:24:42.848160+08:00",
+  "fold": 0,
+  "git_commit": "079a232d101b83f6aa30695143d6b251ed108636",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "status": "completed",
+  "model": "c16-sharpen-less-shared-convnext-tiny-no-sr-v1-official-readout-imagenet",
+  "split_protocol": "camil_5fold",
+  "training_entry": "multiscale_sharpen_less_convnext_official_readout_train.py",
+  "optimizer": "adamw",
+  "patient_grouping": "slide_id_proxy_NO_PATIENT_LEVEL_GUARANTEE",
+  "split_counts": {
+    "train": 236,
+    "val": 79,
+    "test": 78
+  },
+  "hr_used_at_inference": true,
+  "feature_cache": false,
+  "hr_pixel_cache": true,
+  "hr_patch_selection": "lr-lesion-top4-v1",
+  "best_epoch": 20,
+  "finished_at": "2026-12-09T17:03:16.045042+08:00",
+  "encoder": "convnext_tiny",
+  "sr_enabled": false
+}

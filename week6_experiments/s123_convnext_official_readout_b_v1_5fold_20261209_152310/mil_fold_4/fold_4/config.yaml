@@ -1,0 +1,107 @@
+data_mode: native512
+data_manifest: Manifests/patch_manifest.csv
+split_scheme: 5fold
+shared_encoder:
+  backbone: convnext_tiny
+  pretrained: true
+  trainable: last_stage
+  encoder_lr: 2.5e-06
+  stochastic_depth_prob: 0.0
+  weights_path: /media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/pretrained_weights/convnext_tiny_dinov3_lvd1689m_features.pth
+  weights: convnext_tiny.dinov3_lvd1689m
+  weights_sha256: ce534bf0ca1dd683c1940187a3155b8e54cfbda116212b0a52f518aae8c442e3
+classification:
+  pooling:
+  - attention
+  embedding_dim: 256
+  attention_hidden_dim: 128
+  topk: 5
+  region_dropout: 0.0
+  attention_dropout: 0.0
+  projection_dropout: 0.0
+  classifier_dropout: 0.0
+  head_lr: 0.0002
+  encoder_lr: 2.5e-06
+  vib:
+    enabled: false
+    beta: 0.0001
+  aem:
+    enabled: true
+    weight: 0.02
+    anneal_epochs: 50
+metasr:
+  scale: 16
+  rgb_range: 1
+  channels: 64
+  residual_scale: 0.1
+  dropout: 0.0
+  hr_tile: 256
+lambda_sr: 0.0
+sr_train_crop: 128
+sr_lr: 0.0001
+training:
+  use_region_microbatch: false
+  region_microbatch_size: 1
+  max_train_regions: null
+  class_weight: balanced
+  sr_stop_after_epochs: null
+optimizer: adamw
+precision: bf16
+lr: 0.0002
+weight_decay: 0.01
+label_smoothing: 0.1
+gradient_clip_norm: 1.0
+epochs: 300
+min_epochs: 5
+early_stopping_patience: 12
+early_stopping_min_delta: 0.001
+checkpoint_metric: val_auc
+scheduler: plateau
+scheduler_patience: 4
+scheduler_factor: 0.5
+min_lr: 1.0e-06
+ema_decay: 0.0
+seed: 1
+augmentation:
+  enabled: true
+  horizontal_flip: 0.5
+  vertical_flip: 0.5
+  rotation90: true
+  brightness: 0.15
+  contrast: 0.15
+  saturation: 0.1
+  hue: 0.01
+class_weight_values:
+- 0.810126582278481
+- 1.1898734177215189
+multiscale:
+  hr_patch_size: 256
+  patches_per_region: 4
+  sr_regions_per_wsi: 2
+official_readout:
+  variant: dinov3
+  weights:
+    tag: convnext_tiny.dinov3_lvd1689m
+    path: /media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/pretrained_weights/convnext_tiny_dinov3_lvd1689m_features.pth
+    sha256: ce534bf0ca1dd683c1940187a3155b8e54cfbda116212b0a52f518aae8c442e3
+    source: https://huggingface.co/timm/convnext_tiny.dinov3_lvd1689m/resolve/39c7bb32f83c11bbb13cb23058f8852a4dac88ed/model.safetensors
+    source_sha256: a7637753a2e85d709d1a5474e13382d39e7bc581a35868b477585c970f36847f
+    terminal_norm:
+      path: /media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/E2E_MultiScale_OptIn/official_readout_dinov3/terminal_norm.pth
+      sha256: 95317967ce4f941df853d950cc1ee7c9c5352645d051c512244276a14d08e0a0
+    native:
+      path: /media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/E2E_MultiScale_OptIn/official_readout_dinov3/convnext.py
+      sha256: ab969325158df58f4b0957f81f77d543392df61611dc0c72e89ba172ecdf0fb9
+      revision: 6876159a11b4df116f30f667f8c9888617df0751
+      repository: https://github.com/facebookresearch/dinov3
+  projection_input_dim: 768
+  projection_output_dim: 256
+  terminal_layernorm_trainable: true
+  input_mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  input_std:
+  - 0.229
+  - 0.224
+  - 0.225
