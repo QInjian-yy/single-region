@@ -1,6 +1,6 @@
 # 第六周实验
 
-CAMELYON16 Seed123 五折实验。本周归档九组已完成的 Sharpen-Less 实验，包含两组 ImageNet ConvNeXt-Tiny 学习率对照、一组 InceptionNeXt Tiny 骨干实验、一组 DINOv3 ConvNeXt-Tiny 预训练实验、两组跨尺度残差注意力消融，以及三组官方特征读出实验；另附一项尚未启动的 UniConvNet-T 官方编码器替换实验源码。九组已完成实验使用相同的划分、WSI 标签、HDD 原始 LR 图像和 Top-4 HR 取块缓存。训练种子为 `1`，SR 关闭。
+CAMELYON16 Seed123 五折实验。本周归档九组已完成的 Sharpen-Less 实验，包含两组 ImageNet ConvNeXt-Tiny 学习率对照、一组 InceptionNeXt Tiny 骨干实验、一组 DINOv3 Mean+Std 实验、两组跨尺度残差注意力消融，以及三组官方特征读出实验；另附一项尚未启动的 UniConvNet-T 官方编码器替换实验源码。九组已完成实验使用相同的划分、WSI 标签、HDD 原始 LR 图像和 Top-4 HR 取块缓存。训练种子为 `1`，SR 关闭。
 
 Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为五折均值，肿瘤 F1 按肿瘤正类计算。每折按验证 AUC 选 checkpoint，按验证集 BACC 选分类阈值。各列最高值以粗体标出，Test AUC 按均值比较。
 
@@ -11,11 +11,11 @@ Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为�
 | [ConvNeXt-Tiny 2.5e-6](s123_sharpen_less_convnext_encquarterlr_hdd_5fold_20261204_094737/summary.json) | 编码器 1/4 LR | **0.876549** ± 0.035904 | 0.861082 | 82.44 | 79.91 | 66.25 | **93.56** | 75.44 |
 | [ConvNeXt-Tiny 1.25e-6](s123_sharpen_less_convnext_enceighthlr_hdd_5fold_20261204_195849/summary.json) | 编码器 1/8 LR | 0.847105 ± 0.054856 | 0.863195 | 80.66 | 77.92 | 63.12 | 92.72 | 72.50 |
 | [InceptionNeXt Tiny 2.5e-6](s123_sharpen_less_inceptionnext_tiny_encquarterlr_fastram_v1_5fold_20261205_161322/summary.json) | 更换骨干，FastRAM V1 | 0.835254 ± 0.051624 | 0.846931 | 80.40 | 77.48 | 61.88 | 93.09 | 71.83 |
-| [DINOv3 ConvNeXt-Tiny 1e-5](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/summary.json) | 失败尝试，DINOv3 预训练，FastRAM V1 | 0.613386 ± 0.066440 | 0.662845 | 59.26 | 57.61 | 48.75 | 66.48 | 47.68 |
+| [DINOv3 · Mean+Std（1e-5）](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/summary.json) | 编码器 LR `1e-5`，末层空间均值＋标准差，LR/HR 各 `1536→256`，FastRAM V1 | 0.613386 ± 0.066440 | 0.662845 | 59.26 | 57.61 | 48.75 | 66.48 | 47.68 |
 | [跨尺度 A](s123_convnext_crossscale_a_v1_5fold_20261208_104731/summary.json) | 跨尺度残差注意力，FastRAM V1 | 0.864389 ± 0.049702 | 0.849445 | 82.71 | 80.73 | **70.00** | 91.45 | 76.70 |
 | [跨尺度 B](s123_convnext_crossscale_b_v1_5fold_20261208_104731/summary.json) | 跨尺度残差注意力 + LR 逐通道门控，FastRAM V1 | 0.871251 ± 0.047757 | 0.850788 | **83.21** | **81.03** | 69.38 | 92.69 | 76.46 |
 | [官方读出 A · ImageNet](s123_convnext_official_readout_a_v1_5fold_20261209_152310/summary.json) | ImageNet 权重，官方 GAP + 预训练末端 LayerNorm，768→256 投影，FastRAM V1 | 0.863928 ± 0.047703 | **0.866293** | 82.47 | 80.52 | **70.00** | 91.05 | **76.80** |
-| [官方读出 B · DINOv3](s123_convnext_official_readout_b_v1_5fold_20261209_152310/summary.json) | DINOv3 权重，官方全局读出，768→256 投影，FastRAM V1 | 0.770185 ± 0.099609 | 0.781506 | 71.98 | 70.02 | 59.38 | 80.67 | 61.97 |
+| [DINOv3 · 官方读出 B（2.5e-6）](s123_convnext_official_readout_b_v1_5fold_20261209_152310/summary.json) | 编码器 LR `2.5e-6`，官方 GAP＋预训练末端 LayerNorm，LR/HR 各 `768→256`，FastRAM V1 | 0.770185 ± 0.099609 | 0.781506 | 71.98 | 70.02 | 59.38 | 80.67 | 61.97 |
 | [官方读出 C · EUPE](s123_convnext_official_readout_c_v1_5fold_20261209_152310/summary.json) | EUPE-ConvNeXt-T 权重，官方全局读出，768→256 投影，FastRAM V1 | 0.773647 ± 0.089894 | 0.806830 | 73.78 | 72.29 | 64.38 | 80.21 | 66.63 |
 
 ## 逐折 Test AUC
@@ -25,11 +25,11 @@ Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为�
 | ConvNeXt-Tiny 2.5e-6 | **0.898777** | 0.860705 | 0.879654 | **0.825133** | 0.918478 |
 | ConvNeXt-Tiny 1.25e-6 | 0.882812 | 0.810173 | 0.898604 | 0.769614 | 0.874321 |
 | InceptionNeXt Tiny 2.5e-6 | 0.816576 | 0.800199 | 0.889960 | 0.779588 | 0.889946 |
-| DINOv3 ConvNeXt-Tiny 1e-5 | 0.615149 | 0.616689 | 0.702460 | 0.617686 | 0.514946 |
+| DINOv3 · Mean+Std（1e-5） | 0.615149 | 0.616689 | 0.702460 | 0.617686 | 0.514946 |
 | 跨尺度 A | 0.859375 | **0.886968** | 0.880652 | 0.782247 | 0.912704 |
 | 跨尺度 B | 0.881454 | 0.879654 | 0.876662 | 0.793551 | **0.924932** |
 | 官方读出 A · ImageNet | 0.861413 | 0.854388 | **0.916223** | 0.791556 | 0.896060 |
-| 官方读出 B · DINOv3 | 0.797215 | 0.787234 | 0.893949 | 0.754322 | 0.618207 |
+| DINOv3 · 官方读出 B（2.5e-6） | 0.797215 | 0.787234 | 0.893949 | 0.754322 | 0.618207 |
 | 官方读出 C · EUPE | 0.825408 | 0.777261 | 0.893285 | 0.687500 | 0.684783 |
 
 ## ConvNeXt-Tiny 编码器学习率
@@ -44,15 +44,22 @@ Test AUC 为五折均值 ± 样本标准差。Val AUC 和各项百分比均为�
 
 FastRAM V1 为 LR 和 HR 共用的增强前像素缓存分配 8 GiB 上限。预取关闭。五折从第 2 轮起缓存命中率均为 100%，热缓存下平均 132.8 秒/轮，像素缓存峰值 7.83 GiB。 [Fold 0 性能日志](s123_sharpen_less_inceptionnext_tiny_encquarterlr_fastram_v1_5fold_20261205_161322/mil_fold_0/fold_0/perf_epochs.jsonl)
 
-## DINOv3 ConvNeXt-Tiny 1e-5（失败尝试）
+## 两组 DINOv3 ConvNeXt-Tiny 的区别
 
-此组使用 DINOv3 `convnext_tiny.dinov3_lvd1689m` 初始化同一个 torchvision ConvNeXt-Tiny，编码器实际初始 LR 为 `1e-5`，分类头为 `2e-4`。原来的冻结范围、均值与标准差读出、RankAttn、Fusion 和 Sharpen-Less 沿用。FastRAM V1 使用 8 GiB 共享像素缓存，预取关闭。五折均完成验证选模和测试。 [权重与训练配置记录](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/inputs/provenance.json)
+两组使用同一份 `convnext_tiny.dinov3_lvd1689m` 预训练骨干特征权重，归档 SHA-256 一致。对应折共用 Seed123 划分和 Top-4 HR 缓存。分类头初始 LR 均为 `2e-4`，均使用 FastRAM V1 的 8 GiB 像素缓存，预取关闭。
 
-逐张重算验证和测试 AUC 与归档一致，两组的对应验证和测试切片、标签、Region 数量、数据来源记录以及各折 HR Top-4 缓存一致。相对 ImageNet `2.5e-6`，五折验证 AUC 与测试 AUC 均逐折下降，均值分别低 19.82 和 26.32 个百分点。Fold 4 的 Test AUC 下降最多，从 0.918478 降到 0.514946。AUC 衡量连续预测分数的排序，下降反映这组配置对正常和肿瘤切片的区分变弱。
+- **Mean+Std 版（编码器 LR `1e-5`）**沿用 torchvision 骨干输出的末层特征图。对 768 个通道分别计算空间均值与标准差，拼接成 1536 维向量。LR 和 HR 各自用 `1536→256` 的投影。 [Mean+Std 版配置与权重来源](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/inputs/provenance.json)
+- **官方读出 B（编码器 LR `2.5e-6`）**调用 DINOv3 原生 `forward_features()`。末层特征经过全局平均池化（GAP）和预训练的末端 LayerNorm，得到 768 维向量。末端 LayerNorm 参与微调，LR 和 HR 各自用 `768→256` 的投影。 [B 组配置与权重来源](s123_convnext_official_readout_b_v1_5fold_20261209_152310/inputs/provenance.json)
+
+官方读出 B 的五折平均 Test AUC 较 Mean+Std 版高 15.68 个百分点。两次运行同时改变了特征读出、投影输入维度和编码器初始 LR，单项改动的效果需要用独立消融测量。
+
+### Mean+Std 版与 ImageNet 的对照
+
+Mean+Std 版五折均完成验证选模和测试。逐张重算验证和测试 AUC 与归档一致。它与 ImageNet `2.5e-6` 组的对应验证和测试切片、标签、Region 数量、数据来源记录以及各折 HR Top-4 缓存一致。相对 ImageNet `2.5e-6`，五折验证 AUC 与测试 AUC 均逐折下降，均值分别低 19.82 和 26.32 个百分点。Fold 4 的 Test AUC 下降最多，从 0.918478 降到 0.514946。AUC 衡量连续预测分数的排序，下降反映这组配置对正常和肿瘤切片的区分变弱。
 
 在各折验证集选出的阈值下，合计 393 张测试切片的误报由 15 张增到 78 张，漏检由 54 张增到 82 张。Fold 3 的阈值为 0.9155，漏检了 25/32 张肿瘤切片，敏感度为 21.88%。这说明不同折的阈值下错误分布也有明显差异。 [Fold 3 测试预测](s123_dinov3_encoderlr1e5_v1_5fold_20261207_211605/mil_fold_3/fold_3/test_predictions.csv)
 
-这项对照同时改变了预训练权重和编码器初始 LR。归档结论适用于 DINOv3 与 `1e-5` 的组合。两项变化各自的影响，以及 DINOv3 对现有冻结范围和特征读出的适配性，仍需独立对照验证。
+与 ImageNet `2.5e-6` 相比，Mean+Std 版改变了预训练权重和编码器初始 LR。归档结论适用于 DINOv3 与 `1e-5` 的组合。两项变化各自的影响，以及 DINOv3 对现有冻结范围和特征读出的适配性，仍需独立对照验证。
 
 ## 跨尺度残差注意力 A/B
 
@@ -68,7 +75,7 @@ A、B 的验证和测试预测重算 AUC 均与归档一致，相应各折的切
 
 ImageNet A 的五折 Test AUC 为 `0.863928 ± 0.047703`，比历史最佳 `0.876549 ± 0.035904` 低 1.26 个百分点；Val AUC 均值为 `0.866293`，高于历史最佳的 `0.861082`。ACC 基本持平（82.47% 对 82.44%），BACC 为 80.52% 对 79.91%，肿瘤召回率为 70.00% 对 66.25%，特异度为 91.05% 对 93.56%。因此硬分类指标略有改善，但连续分数排序能力未提升。A 与历史最佳同时改变了池化、末端归一化和投影输入维度，不能把差异归因于某一个单独因素。
 
-DINOv3 B 的五折 Test AUC 为 `0.770185 ± 0.099609`，比 ImageNet A 低 9.37 个百分点、比历史最佳低 10.64 个百分点；五折 Val AUC 均值为 `0.781506`。B 的 Test AUC 在 Fold 2 达到 `0.893949`，Fold 4 为 `0.618207`，折间波动较大。A 与 B 使用相同的官方读出和训练配方，主要差别是预训练权重来源，因此这组对照显示 DINOv3 初始化在当前设置下没有取得更好的五折结果；它不能单独解释 DINOv3 与不同归一化、微调策略的交互影响。
+DINOv3 官方读出 B（编码器 LR `2.5e-6`）的五折 Test AUC 为 `0.770185 ± 0.099609`，比 ImageNet A 低 9.37 个百分点、比历史最佳低 10.64 个百分点；五折 Val AUC 均值为 `0.781506`。B 的 Test AUC 在 Fold 2 达到 `0.893949`，Fold 4 为 `0.618207`，折间波动较大。A 与 B 使用相同的官方读出和训练配方，主要差别是预训练权重来源，因此这组对照显示 DINOv3 初始化在当前设置下没有取得更好的五折结果；它不能单独解释 DINOv3 与不同归一化、微调策略的交互影响。
 
 EUPE C 的五折 Test AUC 为 `0.773647 ± 0.089894`，比 DINOv3 B 高 0.35 个百分点，比 ImageNet A 低 9.03 个百分点。C 在 Fold 2 的 Test AUC 最高，为 `0.893285`。按各折验证集选出的阈值，393 张测试切片中有 46 张正常切片误报、57 张肿瘤切片漏检。 [C 配置与来源](s123_convnext_official_readout_c_v1_5fold_20261209_152310/inputs/provenance.json)
 
