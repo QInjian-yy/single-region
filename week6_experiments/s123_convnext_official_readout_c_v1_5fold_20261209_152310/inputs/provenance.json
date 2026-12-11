@@ -1,0 +1,34 @@
+{
+  "variant": "eupe",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "reference_run": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/runs/s123_sharpen_less_convnext_encquarterlr_hdd_5fold_20261204_094737",
+  "reference_test_auc": 0.8765494912118409,
+  "encoder_lr": 2.5e-06,
+  "head_lr": 0.0002,
+  "fast_data": {
+    "cache_bytes": 8589934592,
+    "prefetch_depth": 0,
+    "workers": 2,
+    "benchmark_epochs": null
+  },
+  "pretrained_weights": {
+    "tag": "EUPE-ConvNeXt-T",
+    "path": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/E2E_CleanBaseline/official/EUPE-ConvNeXt-T.pt",
+    "sha256": "72f37eacd46cb7b4378ebcdb17de8710adbe5e8ae3c04448654a0d1b1c912b45",
+    "source": "https://huggingface.co/facebook/EUPE-ConvNeXt-T/resolve/d500fe603e80e843ff492f9f1dad77c3158a84b9/EUPE-ConvNeXt-T.pt",
+    "native": {
+      "path": "/media/ub/shidang_plu/MT/py_project/yujian/double_wsi/CAMELYON16_WSI_DATA/E2E_MetaSR_GCSAM/E2E_CleanBaseline/official/eupe/eupe/models/convnext.py",
+      "sha256": "2a2ffa179c6c12dcb1e250818f7b5792906a5edac5374757f92e304f7b312336",
+      "revision": "f6cdf04d82b97009941a27e9bed3ca17ac7e0366",
+      "repository": "https://github.com/facebookresearch/EUPE"
+    }
+  },
+  "total_parameters": 28478437,
+  "trainable_parameters": 16130437
+}
